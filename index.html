@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YearsHappycollar</title>
+    <style>
+        :root {
+            /* ターコイズ系・淡いグリーン系のヒーリングカラー */
+            --main-bg: #f2faf9;
+            --header-bg: #e0f2f1;
+            --accent-turquoise: #40e0d0;
+            --soft-green: #e8f5e9;
+            --text-dark: #2c3e50;
+            --card-shadow: rgba(0, 0, 0, 0.06);
+            --line-color: #06C755;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+            background-color: var(--main-bg);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+
+        .header {
+            background-color: var(--header-bg);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--accent-turquoise);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 0.1rem;
+            color: #00796b;
+        }
+
+        .header p {
+            margin: 10px 0 0;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .intro-text {
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: bold;
+            color: #00695c;
+            font-size: 0.95rem;
+        }
+
+        /* 診断カードのデザイン */
+        .color-card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px var(--card-shadow);
+            margin-bottom: 35px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 121, 107, 0.08);
+        }
+
+        /* ボトルの画像に代わる、美しい色味のビジュアル表現 */
+        .color-visual {
+            height: 100px;
+            display: flex;
+            flex-direction: column;
+        }
+        .upper-color { height: 50%; }
+        .lower-color { height: 50%; }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-title-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .number-badge {
+            background: var(--accent-turquoise);
+            color: white;
+            padding: 3px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .color-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #004d40;
+        }
+
+        .happy-rehearsal-box {
+            background-color: var(--soft-green);
+            border-left: 5px solid var(--accent-turquoise);
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .happy-rehearsal-box strong {
+            color: #00796b;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.05rem;
+        }
+
+        .caution-box {
+            font-size: 0.95rem;
+            color: #546e7a;
+            padding: 0 5px;
+        }
+
+        .caution-box strong {
+            color: #d32f2f;
+        }
+
+        /* 公式LINE誘導セクション */
+        .footer-cta {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: white;
+            margin-top: 60px;
+            border-radius: 40px 40px 0 0;
+            box-shadow: 0 -5px 20px var(--card-shadow);
+        }
+
+        .line-button {
+            display: inline-block;
+            background-color: var(--line-color);
+            color: white;
+            padding: 16px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(6, 199, 85, 0.25);
+            transition: transform 0.3s ease;
+            margin-bottom: 30px;
+        }
+
+        .line-button:hover {
+            transform: scale(1.03);
+        }
+
+        .warning-text {
+            font-size: 0.85rem;
+            color: #78909c;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+            border-top: 1px dashed #cfd8dc;
+            padding-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.5rem; }
+            .color-name { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>YearsHappycollar</h1>
+        <p>〜未来の喜びを先取りするアンロックカラー診断〜</p>
+    </header>
+
+    <div class="container">
+        <p class="intro-text">
+            今のあなたを支え、未来を輝かせる色。 <br>
+            リハーサルした喜びを、現実のものにしていきましょう。
+        </p>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #0047AB;"></div>
+                <div class="lower-color" style="background-color: #800080;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 1</span>
+                    <span class="color-name">ブルー / ディープマゼンタ</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    自信を持って決断を下し、周囲をリードしているあなたが見えます。新しいプロジェクトも順調ですね！
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 「自分が一番」という頑固さが出ると周囲が離れます。謙虚さを忘れずに。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #00BFFF;"></div>
+                <div class="lower-color" style="background-color: #00BFFF;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 2</span>
+                    <span class="color-name">ブルー / ブルー</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    聞き上手なあなたの周りに笑顔が増え、最高のサポート役として感謝されています。平和な人間関係が築けていますね。
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 相手に合わせすぎてNOと言えないと心が疲弊します。自分の平和も大切に。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #00BFFF;"></div>
+                <div class="lower-color" style="background-color: #008000;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 3</span>
+                    <span class="color-name">ブルー / グリーン</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    正直な思いを伝えることで深い信頼で結ばれています。心からリラックスして毎日を心地よく過ごせていますね。
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 周囲に過剰に適応しすぎないよう、一人の時間を意識的に作って。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #FFD700;"></div>
+                <div class="lower-color" style="background-color: #DAA520;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 4</span>
+                    <span class="color-name">イエロー / ゴールド</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    専門知識とユーモアが光り、周囲から頼られる存在になっています。あなたの知性が多くの人を笑顔にしています！
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 完璧主義からくる自信喪失に注意。「8割の出来でOK」と自分に合格点を出して。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #FFD700;"></div>
+                <div class="lower-color" style="background-color: #FF0000;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 5</span>
+                    <span class="color-name">イエロー / レッド</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    湧き上がる情熱を形にして、新しい扉を次々と開いています。リーダーシップを発揮し、活気ある毎日ですね。
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 不安から優柔不断になった時は、まず自分を信じることから始めて。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #FF0000;"></div>
+                <div class="lower-color" style="background-color: #FF0000;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 6</span>
+                    <span class="color-name">レッド / レッド</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    行動力でチャンスを掴み、経済的にも精神的にも豊かな成果を手にしています。溢れるエネルギーを実感できていますね！
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> ストレスを散財で解消しないようチェック。堅実な足元固めも忘れずに。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #FFD700;"></div>
+                <div class="lower-color" style="background-color: #008000;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 7</span>
+                    <span class="color-name">イエロー / グリーン</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    広い視野で物事を見極め、プロセスそのものを楽しんでいます。落ち着いた判断力で、最善の道を選択できていますね。
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 決断力の欠如や嫉妬心が芽生えたら、深呼吸して自分の内側へ戻りましょう。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #FFD700;"></div>
+                <div class="lower-color" style="background-color: #0047AB;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 8</span>
+                    <span class="color-name">イエロー / ブルー</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    鋭い洞察力で課題を解決し、人や組織を良い方向へ導いています。あなたの器用さが多方面で認められていますね！
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 八方美人になり「骨折り損」にならないよう、やるべきことの優先順位を明確に。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #40E0D0;"></div>
+                <div class="lower-color" style="background-color: #008000;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 9</span>
+                    <span class="color-name">ターコイズ / グリーン</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    独創的なアイデアが形になり、あなたの表現が多くの人の心に響いています。唯一無二のセンスが輝いていますね。
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 自分の世界に閉じこもりすぎず、現実的なタスクや周囲との調和も大切に。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #008000;"></div>
+                <div class="lower-color" style="background-color: #40E0D0;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 10</span>
+                    <span class="color-name">グリーン / ターコイズ</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    運命のサイクルが好転し、素晴らしいチャンスが自然に舞い込んでいます。身を任せることで最高の場所へ辿り着けましたね。
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 変化を恐れて執着すると流れが止まります。不要なものは思い切って手放して。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #FFFFFF; border-bottom: 1px solid #eee;"></div>
+                <div class="lower-color" style="background-color: #FFC0CB;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 11</span>
+                    <span class="color-name">クリア / ピンク</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    深い慈愛で人と接し、安心感を与えるヒーラーとして慕われています。あなたの優しさが誰かの心を救っていますよ。
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 他人の感情を吸い込みすぎないよう、自分自身のケアを最優先に。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #FFFFFF; border-bottom: 1px solid #eee;"></div>
+                <div class="lower-color" style="background-color: #0047AB;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 12</span>
+                    <span class="color-name">クリア / ブルー</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    古い価値観を脱ぎ捨て、軽やかに新しいステージへ進んでいます。今までにない解放感の中で、自分らしく輝けていますね。
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 「犠牲になっている」と感じる時は自分軸がズレているサイン。心の平和を取り戻して。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #FFFFFF; border-bottom: 1px solid #eee;"></div>
+                <div class="lower-color" style="background-color: #008000;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 13</span>
+                    <span class="color-name">クリア / グリーン</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    変化の波を乗りこなし、全く新しい自分に生まれ変わった喜びを実感しています。素晴らしい再スタートが切れましたね！
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 過去のパターンに固執しないこと。古い服を脱ぐように、過去を置いていきましょう。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #FFFFFF; border-bottom: 1px solid #eee;"></div>
+                <div class="lower-color" style="background-color: #DAA520;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 14</span>
+                    <span class="color-name">クリア / ゴールド</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    長年の経験が知恵へと変わり、多くの人の指針となっています。あなたの言葉に重みが加わり、深い信頼を得ていますね。
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 自分の正義を押し通そうとすると摩擦が起きます。柔軟な対話を心がけて。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #FFFFFF; border-bottom: 1px solid #eee;"></div>
+                <div class="lower-color" style="background-color: #EE82EE;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 15</span>
+                    <span class="color-name">クリア / ヴァイオレット</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    才能を社会に活かし、やりがいと豊かさを同時に受け取っています。周囲と共に豊かになる喜びを噛みしめていますね。
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 働きすぎに注意。休息も「質の高い奉仕」の一部だと心得て。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #EE82EE;"></div>
+                <div class="lower-color" style="background-color: #EE82EE;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 16</span>
+                    <span class="color-name">ヴァイオレット / ヴァイオレット</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    精神的な成長を遂げ、直感と行動がピタリと一致しています。迷いのない強さを持ち、軽やかに日々を過ごせていますね。
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 理論武装に逃げないこと。感じたことをそのまま行動に移す勇気を持って。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #008000;"></div>
+                <div class="lower-color" style="background-color: #EE82EE;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 17</span>
+                    <span class="color-name">グリーン / ヴァイオレット</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    自分のストーリーを分かち合うことで、多くの人を勇気づけています。あなたの発信が希望の光となって広がっていますね。
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 過去の失敗を悔やむより、これからの計画を語るエネルギーに変えましょう。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #FFD700;"></div>
+                <div class="lower-color" style="background-color: #EE82EE;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 18</span>
+                    <span class="color-name">イエロー / ヴァイオレット</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    物事の本質を見抜き、最適な選択を積み重ねています。自分の中の「軸」がしっかりとし、揺るぎない自信を持てていますね。
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 疑い深さが出た時は、信頼できる人にだけは心を開いてみて。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #FF0000;"></div>
+                <div class="lower-color" style="background-color: #EE82EE;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 19</span>
+                    <span class="color-name">レッド / ヴァイオレット</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    実務的な能力が開花し、目標を確実に形にしています。地に足のついた生活の中で、大きな安心感を手に入れていますね。
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 自己表現を恥ずかしがらずに。あなたの成果は堂々と周りに見せていきましょう。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #00BFFF;"></div>
+                <div class="lower-color" style="background-color: #FFC0CB;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 20</span>
+                    <span class="color-name">ブルー / ピンク</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    過去のしがらみから解放され、純粋に楽しむ「新しい自分」に出会えています。未来へのワクワクが止まりませんね！
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 過去を蒸し返して自分を責めないこと。今の幸せに意識を向けて。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #008000;"></div>
+                <div class="lower-color" style="background-color: #FFC0CB;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 21</span>
+                    <span class="color-name">グリーン / ピンク</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    自分を無条件に愛することで、周囲からも溢れる愛を受け取っています。最高の人間関係に包まれ、心が満たされていますね。
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 自己犠牲はもう終わり。自分への愛をまず満たすことを優先して。
+                </div>
+            </div>
+        </div>
+
+        <div class="color-card">
+            <div class="color-visual">
+                <div class="upper-color" style="background-color: #FFD700;"></div>
+                <div class="lower-color" style="background-color: #FFC0CB;"></div>
+            </div>
+            <div class="card-body">
+                <div class="card-title-area">
+                    <span class="number-badge">№ 22</span>
+                    <span class="color-name">イエロー / ピンク</span>
+                </div>
+                <div class="happy-rehearsal-box">
+                    <strong>【Happyリハーサル】</strong>
+                    全ての経験を糧にして、より強く、美しく再生しています。新しい可能性の扉が大きく開き、希望に満ちた活動が始まっています。
+                </div>
+                <div class="caution-box">
+                    <strong>● 注意点：</strong> 固定観念に縛られないこと。あなたは何度でも新しくなれる存在です。
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="footer-cta">
+        <p style="margin-bottom:20px; font-weight:bold;">もっと詳しく、あなただけの未来を知りたい方は</p>
+        <a href="https://n543evlp.autosns.app/line" class="line-button" target="_blank">
+            てのひらサロン 公式LINEへ
+        </a>
+        
+        <div class="warning-text">
+            ※本ページは受講者様専用の特別なコンテンツです。お一人おひとりの現在の波長に合わせてメッセージをお届けしているため、URLの転送や他の方への共有はご遠慮いただき、あなただけのお守りとしてお楽しみください。
+        </div>
+        <p style="margin-top:30px; font-size:0.8rem; color:#b0bec5;">&copy; YearsHappycollar - Kyon</p>
+    </footer>
+
+</body>
+</html>
